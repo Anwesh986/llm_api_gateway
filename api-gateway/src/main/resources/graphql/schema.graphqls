@@ -1,0 +1,52 @@
+
+type Query {
+  me: UserProfile!
+  systemHealth: SystemHealth!
+  teamMembersUsage: [UserProfile!]!
+}
+
+type Mutation {
+  generateApiKey(name: String!): ApiKeyCreatedResponse!
+  revokeApiKey(keyId: ID!): Boolean!
+  updateWebhook(url: String!): WebhookSubscription!
+}
+
+type UserProfile {
+  id: ID!
+  email: String!
+  tier: String
+  monthlyBudgetUsd: Float
+  currentSpendUsd: Float
+  usageSummary: UsageSummary!
+  activeKeys: [ApiKeyInfo!]!
+}
+
+type UsageSummary {
+  totalTokensConsumed: Int!
+  providerBreakdown: [ProviderMetric!]!
+}
+
+type ProviderMetric {
+  provider: String!
+  tokenCount: Int!
+  spendUsd: Float!
+  percentageOfTotal: Float!
+}
+
+type ApiKeyInfo {
+  id: ID!
+  name: String!
+  keyPrefix: String!
+  createdAt: String!
+  lastUsedAt: String
+}
+
+type ApiKeyCreatedResponse {
+  apiKeyInfo: ApiKeyInfo!
+  rawSecretKey: String!
+}
+
+type SystemHealth {
+  gatewayStatus: String!
+  modelRouterStatus: String!
+}
