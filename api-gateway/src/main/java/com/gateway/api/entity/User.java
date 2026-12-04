@@ -23,6 +23,9 @@ public class User {
     @Column(nullable = false, length = 50)
     private String tier;
 
+    @Column(name = "monthly_budget_usd", nullable = false)
+    private Double monthlyBudgetUsd;
+
     public UUID getId() {
         return id;
     }
@@ -57,5 +60,13 @@ public class User {
 
     public void setTier(String tier) {
         this.tier = tier;
+    }
+
+    public Double getMonthlyBudgetUsd() {
+        return monthlyBudgetUsd;
+    }
+
+    public void setMonthlyBudgetUsd(Double monthlyBudgetUsd) {
+        this.monthlyBudgetUsd = monthlyBudgetUsd;
     }
 }
