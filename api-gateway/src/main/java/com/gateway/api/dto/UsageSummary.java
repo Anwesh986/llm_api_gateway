@@ -1,21 +1,26 @@
 
 package com.gateway.api.dto;
 
+import java.util.List;
+
 public class UsageSummary {
 
     private Integer totalTokensConsumed;
-    private Double totalCost;
+    private List<ProviderMetric> providerBreakdown;
 
-    public UsageSummary(Integer totalTokensConsumed, Double totalCost) {
+    public UsageSummary(
+            Integer totalTokensConsumed,
+            List<ProviderMetric> providerBreakdown
+    ) {
         this.totalTokensConsumed = totalTokensConsumed;
-        this.totalCost = totalCost;
+        this.providerBreakdown = providerBreakdown;
     }
 
     public Integer getTotalTokensConsumed() {
         return totalTokensConsumed;
     }
 
-    public Double getTotalCost() {
-        return totalCost;
+    public List<ProviderMetric> getProviderBreakdown() {
+        return providerBreakdown;
     }
 }

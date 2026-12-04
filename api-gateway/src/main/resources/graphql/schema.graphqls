@@ -46,6 +46,13 @@ type ApiKeyCreatedResponse {
   rawSecretKey: String!
 }
 
+type WebhookSubscription {
+  id: ID!
+  targetUrl: String!
+  isActive: Boolean!
+  createdAt: String!
+}
+
 type SystemHealth {
   gatewayStatus: String!
   modelRouterStatus: String!

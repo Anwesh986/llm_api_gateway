@@ -64,4 +64,22 @@ public class ApiKeyMutationResolver {
                 generated.rawSecretKey()
         );
     }
+
+    @MutationMapping
+    public Boolean revokeApiKey(@Argument UUID keyId) {
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || !(authentication.getPrincipal() instanceof UUID userId)) {
+            throw new IllegalStateException("User is not authenticated");
+        }
+
+        if (keyId == null) {
+            throw new IllegalArgumentException("API key ID is required");
+        }
+
+        return apiKeyService.revokeApiKey(userId, keyId);
+    }
 }

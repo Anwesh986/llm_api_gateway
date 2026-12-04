@@ -13,4 +13,6 @@ public interface ApiKeyRepository
     List<ApiKey> findByUserId(UUID userId);
 
     List<ApiKey> findByUserIdAndIsActiveTrue(UUID userId);
+
+    java.util.Optional<ApiKey> findByIdAndUserId(UUID id, UUID userId);
 }

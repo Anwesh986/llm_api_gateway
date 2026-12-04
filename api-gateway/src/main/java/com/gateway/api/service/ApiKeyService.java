@@ -11,6 +11,7 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -69,6 +70,20 @@ public class ApiKeyService {
                     "Unable to generate API key hash", exception
             );
         }
+    }
+
+    public List<ApiKey> getActiveKeys(UUID userId) {
+        return apiKeyRepository.findByUserIdAndIsActiveTrue(userId);
+    }
+
+    public boolean revokeApiKey(UUID userId, UUID keyId) {
+        return apiKeyRepository.findByIdAndUserId(keyId, userId)
+                .map(apiKey -> {
+                    apiKey.setIsActive(false);
+                    apiKeyRepository.save(apiKey);
+                    return true;
+                })
+                .orElse(false);
     }
 
     public record GeneratedApiKey(ApiKey apiKey, String rawSecretKey) {}
