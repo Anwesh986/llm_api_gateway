@@ -40,6 +40,13 @@ public class ChatStreamController {
                                 .comment("keep-alive")
                                 .build());
 
-        return Flux.merge(tokenEvents, heartbeatEvents);
+        return tokenEvents.publish(sharedTokenEvents ->
+                                Flux.merge(
+                                    sharedTokenEvents,
+                                    heartbeatEvents.takeUntilOther(
+                                        sharedTokenEvents.thenReturn(true)
+                                    )
+                                )
+                            );
     }    
 }
